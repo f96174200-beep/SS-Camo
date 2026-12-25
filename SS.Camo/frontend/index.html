@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SS.Camo</title>
+<style>
+body{background:black;color:white;text-align:center;font-family:sans-serif}
+video{width:95%;max-width:500px;border-radius:15px}
+button{padding:15px 25px;margin:10px;border-radius:25px;border:none;font-size:18px;background:#00e676;font-weight:bold}
+</style>
+</head>
+<body>
+<h2>📷 SS.Camo</h2>
+<video id="video" autoplay playsinline></video><br>
+<button onclick="takeAndSend()">📸 Photo Lo aur Bhejo</button>
+<p id="status"></p>
+<script>
+let video=document.getElementById('video');
+async function startCamera(){
+  let stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});
+  video.srcObject=stream;
+}
+async function takeAndSend(){
+  document.getElementById('status').innerText="Bhej rahe hain...";
+  let canvas=document.createElement('canvas');
+  canvas.width=video.videoWidth; canvas.height=video.videoHeight;
+  canvas.getContext('2d').drawImage(video,0,0);
+  canvas.toBlob(async(blob)=>{
+    let formData=new FormData();
+    formData.append('photo',blob,'photo.png');
+    let res=await fetch('/upload',{method:'POST',body:formData});                                                                     
+    let data=await res.json();
+    document.getElementById('status').innerText="✅ "+data.message;
+  },'image/png');
+}
+startCamera();
+</script>
+</body>
+</html>
