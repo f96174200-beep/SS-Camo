@@ -1,0 +1,35 @@
+html<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SS.Camo Admin</title>
+<style>
+body{font-family:sans-serif;background:#111;color:white;text-align:center}
+button{padding:12px 20px;border-radius:20px;border:none;background:#00e676;font-weight:bold;font-size:16px}
+#gallery{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+img{width:200px;border-radius:10px}
+</style>
+</head>
+<body>
+<h1>🖥️ SS.Camo Admin Panel</h1>
+<button onclick="loadPhotos()">Photos Dekho</button>
+<div id="gallery"></div>
+<script>
+let pass=prompt("Password batao bro:");
+if(pass!=="Arahatomyyes1976"){
+  document.body.innerHTML="<h2>Galat Password! Bahir jao 😂</h2>";
+}
+async function loadPhotos(){
+  let res=await fetch('/photos');
+  let photos=await res.json();
+  let gallery=document.getElementById('gallery');
+  gallery.innerHTML='';
+  photos.forEach(name=>{
+    let img=document.createElement('img');
+    img.src='/uploads/'+name;
+    gallery.appendChild(img);
+  });
+}
+</script>
+</body>
+</html>
