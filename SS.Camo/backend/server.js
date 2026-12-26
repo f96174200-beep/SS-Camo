@@ -6,6 +6,7 @@ const fs = require('fs');
 
 const app = express();
 app.use(cors());
+app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 const uploadFolder = path.join(__dirname, 'uploads');
 if (!fs.existsSync(uploadFolder)) fs.mkdirSync(uploadFolder);
