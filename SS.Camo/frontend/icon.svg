@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#10b981"/>
+  <text x="50%" y="58%" font-size="240" text-anchor="middle">📷</text>
+  <text x="50%" y="88%" font-size="72" font-family="Arial" font-weight="bold" fill="white" text-anchor="middle">SS</text>
+</svg>
